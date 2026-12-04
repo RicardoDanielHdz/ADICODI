@@ -58,7 +58,7 @@ class PaginaInicio(QtWidgets.QWidget):
 
         texto_col = QtWidgets.QVBoxLayout()
         texto_col.setSpacing(6)
-        titulo = QtWidgets.QLabel("Bienvenido a DECODI")
+        titulo = QtWidgets.QLabel("Bienvenido a ADICODI")
         titulo.setStyleSheet("font-size: 26px; font-weight: 800;")
         desc = QtWidgets.QLabel(
             "Tu laboratorio interactivo para comprender estructuras de datos y conceptos de programación. "
@@ -850,7 +850,7 @@ class VentanaPrincipal(QtWidgets.QMainWindow):
 
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("DECODI — Laboratorio Educativo de Estructuras de Datos")
+        self.setWindowTitle("ADICODI — Laboratorio Educativo de Estructuras de Datos")
         self.resize(1280, 740)
         self.setMinimumSize(1080, 660)
         self.setStyleSheet(ESTILO_GLOBAL)
@@ -877,7 +877,7 @@ class VentanaPrincipal(QtWidgets.QMainWindow):
         barra_lay.setContentsMargins(14, 18, 14, 16)
         barra_lay.setSpacing(6)
 
-        marca = QtWidgets.QLabel("DECODI")
+        marca = QtWidgets.QLabel("ADICODI")
         marca.setStyleSheet(
             f"font-size: 22px; font-weight: 800; color: {COLORES['naranja_oscuro']}; padding-left: 6px;"
         )

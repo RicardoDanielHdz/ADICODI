@@ -4,10 +4,23 @@
     "partidas_acertadas": 0,
     "conceptos_descubiertos": [],
     "conceptos_ensenados": 0,
-    "operaciones_ejecutadas": 0,
-    "estructuras_exploradas": []
+    "operaciones_ejecutadas": 2,
+    "estructuras_exploradas": [
+      "Pila"
+    ]
   },
-  "actividad_reciente": [],
+  "actividad_reciente": [
+    {
+      "hora": "00:00",
+      "modulo": "Laboratorio",
+      "descripcion": "[Pila] pila.push(20)"
+    },
+    {
+      "hora": "00:00",
+      "modulo": "Laboratorio",
+      "descripcion": "[Pila] pila.push(10)"
+    }
+  ],
   "configuracion": {
     "velocidad_animacion": "Normal",
     "mostrar_explicaciones": true,

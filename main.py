@@ -17,7 +17,7 @@ def main():
         QtCore.Qt.HighDpiScaleFactorRoundingPolicy.PassThrough
     )
     app = QtWidgets.QApplication(sys.argv)
-    app.setApplicationName("DECODI")
+    app.setApplicationName("ADICODI")
 
     ventana = VentanaPrincipal()
     ventana.show()
