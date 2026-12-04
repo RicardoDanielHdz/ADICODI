@@ -228,3 +228,5 @@ Esta sección resume paso a paso cómo opera el programa por dentro, usando conc
   3. El botón **Centrar** enfoca el nodo actual con un zoom legible, mientras que **Ajustar a pantalla** calcula la escala exacta con margen para mostrar todo el árbol completo.
   4. Si el usuario arrastra con el ratón o usa el zoom manual (`+`, `-` o rueda), la animación automática se detiene para no interrumpir la exploración manual.
 
+#   A D I C O D I  
+ 
