@@ -1,0 +1,237 @@
+{
+  "id_nodo": "n43",
+  "texto": "¿Tu concepto es una estructura de datos o unidad de almacenamiento para organizar varios datos?",
+  "es_hoja": false,
+  "si": {
+    "id_nodo": "n17",
+    "texto": "¿Almacena los datos de forma lineal o secuencial?",
+    "es_hoja": false,
+    "si": {
+      "id_nodo": "n9",
+      "texto": "¿Tiene tamaño fijo y elementos contiguos en memoria?",
+      "es_hoja": false,
+      "si": {
+        "id_nodo": "n8",
+        "texto": "Arreglo",
+        "es_hoja": true,
+        "descripcion": "Estructura de tamaño fijo que almacena elementos del mismo tipo en posiciones contiguas de memoria."
+      },
+      "no": {
+        "id_nodo": "n7",
+        "texto": "¿Funciona estrictamente bajo el orden LIFO (último en entrar, primero en salir)?",
+        "es_hoja": false,
+        "si": {
+          "id_nodo": "n1",
+          "texto": "Pila",
+          "es_hoja": true,
+          "descripcion": "Estructura lineal LIFO donde el último elemento en entrar es el primero en salir (push y pop)."
+        },
+        "no": {
+          "id_nodo": "n6",
+          "texto": "¿Funciona bajo el orden FIFO (primero en entrar, primero en salir)?",
+          "es_hoja": false,
+          "si": {
+            "id_nodo": "n2",
+            "texto": "Cola",
+            "es_hoja": true,
+            "descripcion": "Estructura lineal FIFO donde el primer elemento en entrar es el primero en salir (enqueue y dequeue)."
+          },
+          "no": {
+            "id_nodo": "n5",
+            "texto": "¿Cada elemento apunta explícitamente al siguiente mediante referencias?",
+            "es_hoja": false,
+            "si": {
+              "id_nodo": "n3",
+              "texto": "Lista enlazada",
+              "es_hoja": true,
+              "descripcion": "Colección dinámica formada por nodos donde cada uno guarda un dato y la referencia al siguiente."
+            },
+            "no": {
+              "id_nodo": "n4",
+              "texto": "Lista",
+              "es_hoja": true,
+              "descripcion": "Colección ordenada y dinámica de elementos a los que se puede acceder y modificar por índice."
+            }
+          }
+        }
+      }
+    },
+    "no": {
+      "id_nodo": "n16",
+      "texto": "¿Utiliza pares clave-valor calculados con una función hash?",
+      "es_hoja": false,
+      "si": {
+        "id_nodo": "n10",
+        "texto": "Tabla hash",
+        "es_hoja": true,
+        "descripcion": "Estructura que asocia claves con valores mediante una función hash para lograr accesos muy rápidos."
+      },
+      "no": {
+        "id_nodo": "n15",
+        "texto": "¿Cada nodo tiene como máximo dos hijos (izquierdo y derecho)?",
+        "es_hoja": false,
+        "si": {
+          "id_nodo": "n11",
+          "texto": "Árbol binario",
+          "es_hoja": true,
+          "descripcion": "Estructura jerárquica en la que cada nodo puede tener como máximo dos hijos: izquierdo y derecho."
+        },
+        "no": {
+          "id_nodo": "n14",
+          "texto": "¿Representa conexiones libres entre vértices y aristas?",
+          "es_hoja": false,
+          "si": {
+            "id_nodo": "n12",
+            "texto": "Grafo",
+            "es_hoja": true,
+            "descripcion": "Estructura no lineal compuesta por vértices (nodos) conectados entre sí mediante aristas."
+          },
+          "no": {
+            "id_nodo": "n13",
+            "texto": "Nodo",
+            "es_hoja": true,
+            "descripcion": "Unidad básica de estructuras dinámicas que almacena información y enlaces hacia otros nodos."
+          }
+        }
+      }
+    }
+  },
+  "no": {
+    "id_nodo": "n42",
+    "texto": "¿Pertenece a las estructuras de control de flujo (decisiones o ciclos)?",
+    "es_hoja": false,
+    "si": {
+      "id_nodo": "n26",
+      "texto": "¿Sirve para repetir instrucciones en un ciclo?",
+      "es_hoja": false,
+      "si": {
+        "id_nodo": "n20",
+        "texto": "¿Se usa principalmente cuando conoces cuántas veces se repetirá?",
+        "es_hoja": false,
+        "si": {
+          "id_nodo": "n18",
+          "texto": "For",
+          "es_hoja": true,
+          "descripcion": "Ciclo de repetición ideal cuando se conoce de antemano el número de iteraciones o se recorre una colección."
+        },
+        "no": {
+          "id_nodo": "n19",
+          "texto": "While",
+          "es_hoja": true,
+          "descripcion": "Ciclo que repite un bloque de instrucciones mientras una condición lógica continúe siendo verdadera."
+        }
+      },
+      "no": {
+        "id_nodo": "n25",
+        "texto": "¿Representa la rama que se ejecuta cuando la condición principal es falsa?",
+        "es_hoja": false,
+        "si": {
+          "id_nodo": "n21",
+          "texto": "Else",
+          "es_hoja": true,
+          "descripcion": "Rama alternativa de una sentencia condicional que se ejecuta cuando la condición del If resulta falsa."
+        },
+        "no": {
+          "id_nodo": "n24",
+          "texto": "¿Es la palabra clave específica que evalúa la condición inicial?",
+          "es_hoja": false,
+          "si": {
+            "id_nodo": "n22",
+            "texto": "If",
+            "es_hoja": true,
+            "descripcion": "Sentencia condicional que ejecuta un bloque de instrucciones únicamente si su condición es verdadera."
+          },
+          "no": {
+            "id_nodo": "n23",
+            "texto": "Condicional",
+            "es_hoja": true,
+            "descripcion": "Estructura de control que evalúa una condición lógica para decidir qué bloque de código ejecutar."
+          }
+        }
+      }
+    },
+    "no": {
+      "id_nodo": "n41",
+      "texto": "¿Almacena un único dato en memoria?",
+      "es_hoja": false,
+      "si": {
+        "id_nodo": "n36",
+        "texto": "¿Su valor puede cambiar durante la ejecución del programa?",
+        "es_hoja": false,
+        "si": {
+          "id_nodo": "n34",
+          "texto": "Variable",
+          "es_hoja": true,
+          "descripcion": "Espacio en memoria identificado por un nombre que almacena un valor modificable durante la ejecución."
+        },
+        "no": {
+          "id_nodo": "n35",
+          "texto": "Constante",
+          "es_hoja": true,
+          "descripcion": "Identificador cuyo valor permanece fijo y no cambia durante la ejecución del programa."
+        }
+      },
+      "no": {
+        "id_nodo": "n40",
+        "texto": "¿Está relacionado con bloques de código reutilizables (funciones)?",
+        "es_hoja": false,
+        "si": {
+          "id_nodo": "n39",
+          "texto": "¿Es el dato de entrada que recibe la función en su definición?",
+          "es_hoja": false,
+          "si": {
+            "id_nodo": "n37",
+            "texto": "Parámetro",
+            "es_hoja": true,
+            "descripcion": "Variable declarada en la definición de una función para recibir datos de entrada al invocarla."
+          },
+          "no": {
+            "id_nodo": "n38",
+            "texto": "Función",
+            "es_hoja": true,
+            "descripcion": "Bloque de código reutilizable con un nombre que realiza una tarea específica y puede devolver un valor."
+          }
+        },
+        "no": {
+          "id_nodo": "n33",
+          "texto": "¿Es una técnica donde una función se llama a sí misma?",
+          "es_hoja": false,
+          "si": {
+            "id_nodo": "n27",
+            "texto": "Recursividad",
+            "es_hoja": true,
+            "descripcion": "Técnica en la que una función se llama a sí misma para resolver subproblemas más pequeños hasta un caso base."
+          },
+          "no": {
+            "id_nodo": "n32",
+            "texto": "¿Su objetivo principal es encontrar un dato específico?",
+            "es_hoja": false,
+            "si": {
+              "id_nodo": "n28",
+              "texto": "Búsqueda",
+              "es_hoja": true,
+              "descripcion": "Algoritmo encargado de localizar un elemento específico dentro de una estructura de datos."
+            },
+            "no": {
+              "id_nodo": "n31",
+              "texto": "¿Su objetivo principal es acomodar elementos de menor a mayor o viceversa?",
+              "es_hoja": false,
+              "si": {
+                "id_nodo": "n29",
+                "texto": "Ordenamiento",
+                "es_hoja": true,
+                "descripcion": "Algoritmo que reorganiza los elementos de una colección siguiendo un criterio ascendente o descendente."
+              },
+              "no": {
+                "id_nodo": "n30",
+                "texto": "Algoritmo",
+                "es_hoja": true,
+                "descripcion": "Conjunto ordenado, finito y preciso de pasos para resolver un problema o realizar un cálculo."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "estadisticas": {
+    "partidas_realizadas": 0,
+    "partidas_acertadas": 0,
+    "conceptos_descubiertos": [],
+    "conceptos_ensenados": 0,
+    "operaciones_ejecutadas": 0,
+    "estructuras_exploradas": []
+  },
+  "actividad_reciente": [],
+  "configuracion": {
+    "velocidad_animacion": "Normal",
+    "mostrar_explicaciones": true,
+    "confirmar_reinicio": true
+  },
+  "ejemplos_guardados": {}
+}
