@@ -1,0 +1,1206 @@
+EXPLICACION COMPLETA DEL CODIGO DE ADICODI
+=========================================
+
+1. OBJETIVO GENERAL
+===================
+
+ADICODI es una aplicacion educativa de escritorio escrita en Python. Usa
+PySide6 para mostrar ventanas, botones, campos de texto y graficos. Su
+proposito es ayudar a comprender estructuras de datos y conceptos de
+programacion mediante tres experiencias:
+
+- El Adivinador: hace preguntas y intenta descubrir un concepto.
+- El Laboratorio: permite ejecutar operaciones sobre estructuras reales.
+- Las estadisticas: muestran el progreso guardado del usuario.
+
+La aplicacion no solo dibuja estructuras. Los dibujos se generan a partir de
+las estructuras reales definidas en los modulos Pila, Cola, ListaEnlazada,
+TablaHash, ArbolBinarioBusqueda y ArbolDecisiones.
+
+
+2. ESTRUCTURA GENERAL DEL PROYECTO
+==================================
+
+main.py
+  Punto de entrada. Inicia la aplicacion grafica.
+
+interfaz.py
+  Contiene la ventana principal y todas las paginas visuales.
+
+temas.py
+  Contiene los colores y estilos visuales QSS.
+
+juego.py
+  Controla el flujo del juego Adivinador.
+
+arbol_decisiones.py
+  Contiene el nodo y el arbol que hacen funcionar al Adivinador.
+
+arbol_busqueda.py
+  Implementa un Arbol Binario de Busqueda para el Laboratorio.
+
+pila.py
+  Implementa una Pila LIFO mediante nodos enlazados.
+
+cola.py
+  Implementa una Cola FIFO mediante nodos enlazados.
+
+lista_enlazada.py
+  Implementa una Lista Enlazada simple mediante nodos enlazados.
+
+tabla_hash.py
+  Implementa una Tabla Hash con encadenamiento separado.
+
+interprete.py
+  Valida y ejecuta las instrucciones escritas en el Laboratorio.
+
+laboratorio.py
+  Contiene el editor de codigo, la consola, la guia y los controles de ejecucion.
+
+visualizador.py
+  Dibuja los arboles y estructuras dentro de una escena grafica.
+
+mascota.py
+  Crea y muestra la mascota mediante imagenes SVG.
+
+estadisticas.py
+  Guarda el progreso, las preferencias y la actividad reciente.
+
+datos/
+  Contiene los archivos JSON usados para persistir la informacion.
+
+recursos/
+  Contiene los archivos SVG de las expresiones de la mascota.
+
+pruebas/
+  Contiene las pruebas automaticas del proyecto.
+
+
+3. COMO SE INICIA LA APLICACION
+===============================
+
+El usuario ejecuta:
+
+  python main.py
+
+El programa comienza en la funcion main() de main.py:
+
+1. Importa PySide6 y la clase VentanaPrincipal.
+2. Cambia el directorio de trabajo a la carpeta que contiene main.py.
+   Esto permite localizar correctamente datos/ y recursos/ aunque el programa
+   se ejecute desde otra ruta.
+3. Configura el comportamiento de alta resolucion de Qt.
+4. Crea un objeto QApplication. Esta clase representa el ciclo principal de
+   la aplicacion grafica.
+5. Asigna el nombre interno "ADICODI".
+6. Crea una VentanaPrincipal.
+7. Muestra la ventana con show().
+8. Inicia el ciclo de eventos con app.exec().
+
+El ciclo de eventos espera acciones como clics, teclazos y movimientos del
+raton. Cuando ocurre una accion, Qt llama al metodo correspondiente de la
+clase que controla esa interfaz.
+
+
+4. main.py
+==========
+
+main.py es deliberadamente pequeno. Su responsabilidad es iniciar el
+entorno de Qt y crear la interfaz. No contiene la logica de las estructuras
+ni la logica del Adivinador.
+
+La sentencia:
+
+  if __name__ == "__main__":
+
+comprueba si main.py se esta ejecutando como programa principal. Si se importa
+desde otro modulo, la funcion main() no se ejecuta automaticamente.
+
+
+5. temas.py
+===========
+
+temas.py define la identidad visual de ADICODI.
+
+COLORES
+-------
+
+Es un diccionario que guarda nombres y valores de color. Ejemplos tipicos:
+crema, beige, naranja, verde, rojo y colores de texto. Las clases de interfaz
+usan estos valores para mantener una apariencia uniforme.
+
+ESTILO_GLOBAL
+-------------
+
+Es una hoja de estilos de Qt, conocida como QSS. Es parecida a CSS, pero se
+aplica a widgets de PySide6. Define estilos para botones, marcos, campos,
+barras laterales, ventanas, listas y otros elementos visuales.
+
+Centralizar los colores y estilos evita repetir formulas visuales en cada
+pagina y hace mas sencillo cambiar el aspecto completo del programa.
+
+
+6. interfaz.py
+==============
+
+interfaz.py es el centro visual de la aplicacion. Conecta la interfaz con los
+modulos de juego, estructuras, progreso y visualizacion.
+
+PaginaInicio
+------------
+
+Muestra el mensaje de bienvenida, la mascota y tarjetas con informacion del
+progreso. La tarjeta de metricas obtiene datos de GestorProgreso.
+
+PaginaAdivinador
+----------------
+
+Contiene:
+
+- El motor MotorAdivinador.
+- Los botones Si, No y Retroceder.
+- Un texto que muestra la pregunta actual o el concepto encontrado.
+- El visualizador del arbol de decisiones.
+- Los controles para conocer o aprobar una propuesta.
+- Un panel donde el usuario puede ensenar un nuevo concepto.
+
+El flujo basico es:
+
+1. MotorAdivinador inicia en la raiz del arbol.
+2. La interfaz consulta si el nodo actual es una hoja.
+3. Si no es una hoja, muestra su texto como una pregunta.
+4. Si es una hoja, muestra el concepto como una posible respuesta.
+5. Al presionar Si o No, el motor avanza por la rama correspondiente.
+6. Al llegar a una hoja y rechazarla, el usuario puede ensenar un concepto
+   nuevo y una pregunta que lo diferencie.
+
+PaginaMisEstructuras
+---------------------
+
+Presenta las estructuras disponibles y permite abrir el Laboratorio con una
+estructura seleccionada. Las opciones incluyen el Arbol Binario de Busqueda,
+la Pila, la Cola, la Lista Enlazada y la Tabla Hash.
+
+PaginaEstadisticas
+------------------
+
+Muestra partidas realizadas, partidas acertadas, tasa de acierto, conceptos
+descubiertos, conceptos ensenados y operaciones ejecutadas.
+
+PaginaConfiguracion
+-------------------
+
+Permite cambiar:
+
+- La velocidad de las animaciones.
+- Si se muestran explicaciones.
+- Si se pide confirmacion al reiniciar.
+
+Tambien permite reiniciar las estadisticas o restaurar el arbol de decisiones.
+Los cambios se guardan mediante GestorProgreso.
+
+VentanaPrincipal
+----------------
+
+VentanaPrincipal hereda de QMainWindow. Crea:
+
+- Una barra lateral con navegacion.
+- Un area central con un QStackedWidget.
+- Las seis secciones: Inicio, Adivinador, Laboratorio, Mis estructuras,
+  Estadisticas y Configuracion.
+
+Cada pagina se mantiene como un objeto independiente dentro del area central.
+cambiar_seccion() recibe el nombre de una seccion y usa setCurrentWidget()
+para mostrar la pagina correspondiente.
+
+El metodo _abrir_estructura_en_lab() permite pasar desde "Mis estructuras"
+directamente al Laboratorio con la estructura seleccionada.
+
+
+7. arbol_decisiones.py
+======================
+
+Este modulo define el arbol binario utilizado por el Adivinador. Es diferente
+del Arbol Binario de Busqueda utilizado en el Laboratorio.
+
+NodoDecision
+------------
+
+Cada nodo contiene:
+
+- id_nodo: identificador unico usado por el visualizador.
+- texto: pregunta o nombre del concepto.
+- es_hoja: indica si el nodo representa una propuesta final.
+- descripcion: explica el concepto cuando el nodo es una hoja.
+- si: referencia a la rama para una respuesta afirmativa.
+- no: referencia a la rama para una respuesta negativa.
+
+to_dict()
+---------
+
+Convierte un nodo y sus ramas en un diccionario que Python puede guardar como
+JSON. Los nodos hoja incluyen descripcion. Los nodos internos incluyen si y no.
+
+from_dict()
+-----------
+
+Es un metodo estatico que reconstruye objetos NodoDecision a partir de datos
+cargados desde JSON. Se llama recursivamente para reconstruir las dos ramas.
+
+ArbolDecisiones
+---------------
+
+Su constructor recibe las rutas de arbol_decisiones.json y conceptos.json.
+Al crearse, intenta cargar esos archivos. Si no existen o no son validos,
+construye el arbol inicial.
+
+construir_arbol_inicial()
+-------------------------
+
+Construye manualmente un arbol con conceptos iniciales. Usa los metodos locales
+hoja() y preg() para crear hojas y preguntas sin repetir demasiado codigo.
+
+El resultado contiene conceptos de estructuras, variables, condiciones, ciclos,
+funciones y algoritmos.
+
+cargar()
+--------
+
+Intenta leer datos/arbol_decisiones.json. Si existe, lo convierte en nodos con
+NodoDecision.from_dict().
+
+Tambien carga datos/conceptos.json. conceptos.json es un catalogo de conceptos
+y descripciones que puede ampliarse durante el aprendizaje.
+
+Si falta el arbol o ocurre un error, el programa puede reconstruir el estado
+predeterminado.
+
+guardar()
+---------
+
+Convierte la raiz y todas sus ramas a diccionario y escribe
+datos/arbol_decisiones.json.
+
+Tambien guarda la lista de conceptos en datos/conceptos.json.
+
+aprender()
+----------
+
+Recibe el nodo hoja que fue rechazado, el concepto correcto, una pregunta nueva,
+la respuesta del concepto nuevo y una descripcion opcional.
+
+La operacion transforma una hoja incorrecta en un nodo de pregunta:
+
+- La hoja original deja de ser hoja.
+- Su texto cambia a la nueva pregunta.
+- Se crean dos hojas nuevas.
+- Una hoja corresponde al concepto anterior.
+- La otra corresponde al concepto nuevo.
+- Las hojas se colocan en si y no segun respuesta_nuevo_si.
+- El nuevo concepto se agrega al catalogo.
+- Se generan identificadores para los nodos nuevos.
+- Se guardan los archivos JSON.
+
+obtener_conceptos(), contar_conceptos(), altura_maxima()
+--------------------------------------------------------
+
+Estas funciones permiten consultar el catalogo, contar conceptos y calcular
+la altura aproximada del arbol. La altura se usa en algunas vistas y en el
+calculo del progreso.
+
+reiniciar_predeterminado()
+--------------------------
+
+Reconstruye el arbol inicial y vuelve a guardar los datos. Puede usarse desde
+la pagina de Configuracion.
+
+
+8. datos/arbol_decisiones.json
+==============================
+
+Este archivo representa el arbol completo mediante objetos anidados.
+
+Cada nodo contiene texto, es_hoja e id_nodo. Las hojas contienen descripcion.
+Los nodos internos contienen si y no.
+
+Este formato permite que el aprendizaje sea persistente: al cerrar y abrir
+ADICODI, las nuevas preguntas y conceptos siguen existiendo.
+
+
+9. datos/conceptos.json
+=======================
+
+Este archivo guarda el nombre y la descripcion de cada concepto conocido.
+Al aprender una nueva respuesta, se agrega el concepto al catalogo y se guarda
+la descripcion proporcionada por el usuario.
+
+
+10. juego.py
+============
+
+MotorAdivinador controla una partida. Recibe un objeto ArbolDecisiones.
+
+Atributos importantes:
+
+- nodo_actual: nodo del arbol donde esta el jugador.
+- historial: una Pila real que guarda los pasos dados.
+- nodos_visitados: conjunto de identificadores usados por el visualizador.
+- ultimo_nodo_aprendido: identificador del nodo creado recientemente.
+- en_curso: indica si la partida sigue activa.
+
+iniciar_partida()
+-----------------
+
+Coloca nodo_actual en la raiz, vacia el historial y reinicia los datos de la
+partida.
+
+esta_en_hoja()
+--------------
+
+Retorna True cuando nodo_actual representa un concepto final.
+
+puede_retroceder()
+------------------
+
+Comprueba si el historial contiene al menos un paso.
+
+responder(es_si)
+----------------
+
+Si nodo_actual no es una hoja:
+
+1. Guarda en el historial un registro con el nodo, la pregunta y la respuesta.
+2. Si es_si es True, avanza a nodo_actual.si.
+3. Si es False, avanza a nodo_actual.no.
+4. Agrega el nuevo identificador a nodos_visitados.
+5. Retorna True si el movimiento fue posible.
+
+La Pila se usa aqui como historial porque interesa recuperar primero el paso
+mas reciente.
+
+retroceder()
+------------
+
+Desapila el ultimo registro y vuelve al nodo guardado en ese registro.
+Tambien elimina temporalmente la hoja o pregunta actual de nodos_visitados.
+
+obtener_historial()
+-------------------
+
+Lee la Pila y devuelve los registros en orden cronologico: primero la pregunta
+mas antigua y despues la mas reciente.
+
+aprender()
+----------
+
+Delega el aprendizaje en ArbolDecisiones.aprender(). Guarda el identificador
+del nodo nuevo y marca en_curso como False.
+
+progreso_estimado()
+-------------------
+
+Calcula un porcentaje aproximado usando la cantidad de respuestas dadas y la
+altura maxima del arbol. Si ya esta en una hoja devuelve 100.
+
+
+11. pila.py
+===========
+
+NodoPila representa un nodo con valor y siguiente.
+
+Pila representa una estructura LIFO:
+
+- cima apunta al nodo superior.
+- _tamanio guarda la cantidad de elementos.
+
+push(valor)
+-----------
+
+Crea un nodo nuevo, hace que su siguiente sea la cima actual y actualiza cima.
+Complejidad O(1).
+
+pop()
+-----
+
+Si la pila esta vacia devuelve un resultado con exito False.
+Si no esta vacia, guarda el valor superior, mueve cima al nodo siguiente y
+desvincula el nodo eliminado. Complejidad O(1).
+
+peek()
+------
+
+Devuelve el valor superior sin modificar la pila. Complejidad O(1).
+
+mostrar()
+---------
+
+Recorre desde cima y devuelve una lista con los valores de arriba hacia abajo.
+
+reiniciar()
+-----------
+
+Vacia la pila fijando cima en None y el tamano en cero.
+
+
+12. cola.py
+===========
+
+NodoCola representa un nodo con valor y siguiente.
+
+Cola representa una estructura FIFO:
+
+- frente apunta al primer elemento.
+- final apunta al ultimo elemento.
+- _tamanio guarda la cantidad de elementos.
+
+enqueue(valor)
+--------------
+
+Crea un nodo nuevo. Si la cola esta vacia, frente y final apuntan al nodo.
+Si no esta vacia, enlaza el nodo despues de final y actualiza final.
+Complejidad O(1).
+
+dequeue()
+---------
+
+Retira el nodo ubicado en frente y mueve frente al siguiente. Si ya no quedan
+nodos, final se convierte en None. Complejidad O(1).
+
+peek()
+------
+
+Consulta el valor de frente sin retirarlo.
+
+mostrar()
+---------
+
+Devuelve los valores desde frente hasta final.
+
+reiniciar()
+-----------
+
+Vacia frente y final y pone el tamano en cero.
+
+
+13. lista_enlazada.py
+=====================
+
+NodoLista contiene valor y siguiente.
+
+ListaEnlazada contiene cabeza y _tamanio.
+
+insertar_inicio(valor)
+----------------------
+
+Crea un nodo nuevo, lo enlaza con la cabeza anterior y convierte el nodo nuevo
+en cabeza. Complejidad O(1).
+
+insertar_final(valor)
+---------------------
+
+Recorre cada nodo hasta encontrar el que tiene siguiente igual a None y enlaza
+ahi el nuevo nodo. Complejidad O(n).
+
+insertar_en(posicion, valor)
+----------------------------
+
+Valida que la posicion sea entre cero y el tamano actual.
+Si es cero usa insertar_inicio().
+En otro caso recorre hasta posicion - 1 y ajusta las referencias. Complejidad
+O(n).
+
+buscar(valor)
+-------------
+
+Recorre desde cabeza y compara cada valor hasta encontrarlo o llegar a None.
+Complejidad O(n).
+
+eliminar(valor)
+---------------
+
+Caso especial si el valor esta en cabeza. Para los demas casos busca el nodo
+anterior y modifica su referencia siguiente para omitir el nodo eliminado.
+Complejidad O(n).
+
+recorrer()
+----------
+
+Devuelve una lista de los valores en el orden de la cadena.
+
+mostrar()
+---------
+
+Es otra forma de observar los valores almacenados.
+
+reiniciar()
+-----------
+
+Vacia la lista.
+
+
+14. arbol_busqueda.py
+=====================
+
+NodoBST contiene un valor numerico, izquierdo y derecho.
+
+ArbolBinarioBusqueda mantiene una raiz. Su propiedad principal es que los
+valores menores van a la izquierda y los mayores a la derecha. Este modulo
+acepta valores numericos y no permite duplicados.
+
+insertar(valor)
+---------------
+
+Empieza en raiz:
+
+- Compara el valor con el nodo actual.
+- Si es menor, avanza a izquierdo.
+- Si es mayor, avanza a derecho.
+- Si encuentra una posicion vacia, crea el nodo ahi.
+- Si encuentra el mismo valor, rechaza la operacion.
+
+Complejidad O(h), donde h es la altura del arbol.
+
+buscar(valor)
+-------------
+
+Comienza en la raiz y avanza a izquierda o derecha segun la comparacion.
+Informa si encontro el valor o llego a una rama vacia.
+
+eliminar(valor)
+---------------
+
+Se implementan los tres casos clasicos:
+
+1. Hoja sin hijos: devuelve None para desconectar el nodo.
+2. Un hijo: devuelve el hijo para reemplazar el nodo eliminado.
+3. Dos hijos: busca el sucesor inorden, copia su valor y elimina el sucesor
+   duplicado del subarbol derecho.
+
+Recorridos
+----------
+
+- inorden: izquierda, raiz, derecha.
+- preorden: raiz, izquierda, derecha.
+- postorden: izquierda, derecha, raiz.
+- por_niveles: utiliza la clase Cola para procesar los nodos nivel por nivel.
+
+Todos los recorridos visitan los nodos una vez y tienen complejidad O(n).
+
+
+15. tabla_hash.py
+=================
+
+EntradaHash representa un par clave-valor dentro de una tabla.
+
+TablaHash crea una lista fija de cubetas. La cantidad predeterminada es ocho.
+
+funcion_hash(clave)
+-------------------
+
+Convierte la clave a texto, suma el codigo ord() de sus caracteres y aplica
+el modulo con la capacidad. El resultado siempre esta entre cero y capacidad - 1.
+
+insertar(clave, valor)
+----------------------
+
+Calcula la cubeta. Luego:
+
+- Si la clave ya existe, actualiza el valor.
+- Si la cubeta esta vacia, crea una entrada directamente.
+- Si ya existen entradas, recorre la lista hasta el final y enlaza la nueva
+  entrada. Esto se conoce como encadenamiento separado.
+
+buscar(clave)
+-------------
+
+Calcula la cubeta y recorre todas las entradas encadenadas hasta encontrar
+la clave.
+
+eliminar(clave)
+---------------
+
+Elimina una entrada comparando claves. Si la entrada esta al inicio, actualiza
+la cabecera de la cubeta. Si esta en medio, reconecta el nodo anterior.
+
+obtener_cubetas()
+-----------------
+
+Devuelve las cubetas para que el visualizador pueda dibujarlas.
+
+mostrar()
+---------
+
+Devuelve una representacion de los pares almacenados.
+
+
+16. interprete.py
+=================
+
+InterpreteSeguro analiza el codigo escrito por el usuario sin usar eval() ni
+exec(), ya que esas funciones pueden ejecutar codigo arbitrario.
+
+PATRON_INSTRUCCION
+------------------
+
+Es una expresion regular que acepta instrucciones con este formato:
+
+  objeto.metodo(argumentos)
+
+OBJETOS_POR_ESTRUCTURA
+----------------------
+
+Relaciona cada estructura visual con su nombre de objeto valido:
+
+- Árbol Binario de Búsqueda -> arbol
+- Pila -> pila
+- Cola -> cola
+- Lista Enlazada -> lista
+- Tabla Hash -> tabla
+
+METODOS_PERMITIDOS
+------------------
+
+Cada objeto tiene una lista blanca de metodos y la cantidad de argumentos que
+pueden recibir.
+
+analizar_linea()
+----------------
+
+1. Elimina espacios externos.
+2. Ignora comentarios y lineas vacias.
+3. Aplica PATRON_INSTRUCCION.
+4. Comprueba que el objeto exista.
+5. Comprueba que el objeto corresponda a la estructura seleccionada.
+6. Comprueba que el metodo este permitido.
+7. Divide los argumentos respetando las comillas.
+8. Verifica el numero de argumentos.
+9. Convierte los argumentos a tipos seguros.
+10. Ejecuta validaciones especificas, como que el arbol reciba numeros.
+
+_dividir_argumentos()
+---------------------
+
+Separa la entrada por comas, pero no corta una coma dentro de texto entre
+comillas. Esto permite usar claves como "nombre,apellidos".
+
+_convertir_literal()
+--------------------
+
+Convierte solo:
+
+- Enteros.
+- Numeros con decimales.
+- True.
+- False.
+- Cadenas encerradas entre comillas simples o dobles.
+
+Todo otro nombre o expresion se rechaza.
+
+ejecutar_linea()
+----------------
+
+Primero analiza la linea. Luego usa getattr(instancia, metodo) para obtener
+el metodo real de la estructura y lo llama con los argumentos convertidos.
+
+El resultado se normaliza para construir un mensaje y una lista de pasos que
+puede mostrar el Laboratorio y el visualizador.
+
+
+17. laboratorio.py
+==================
+
+laboratorio.py contiene el entorno interactivo donde el usuario escribe y
+ejecuta instrucciones.
+
+INFO_ESTRUCTURAS
+----------------
+
+Es un diccionario con informacion academica de cada estructura:
+descripcion, operaciones disponibles y ejemplos iniciales.
+
+ResaltadorSintaxis
+------------------
+
+Hereda de QtGui.QSyntaxHighlighter y colorea el codigo del editor.
+Reconoce palabras clave, metodos, numeros, cadenas y comentarios mediante
+expresiones regulares y formatos de texto de Qt.
+
+AreaNumerosLinea
+----------------
+
+Es un widget adicional que dibuja los numeros de linea junto al editor.
+Se sincroniza cuando el usuario desplaza o cambia el tamaÃ±o del area.
+
+EditorCodigo
+------------
+
+Es un QPlainTextEdit especializado que integra el area de numeros de linea,
+soporta tabulacion y maneja la indentacion basica. Tambien puede responder
+a atajos como Tab.
+
+PaginaLaboratorio
+-----------------
+
+Es la pagina principal del laboratorio.
+
+Construye:
+
+- El selector de estructura.
+- El boton de guia.
+- El editor de codigo.
+- Los botones de ejecucion.
+- La consola.
+- El visualizador.
+- Los controles de pausa, siguiente paso y reinicio.
+
+al seleccionar una estructura
+------------------------------
+
+seleccionar_estructura() crea la instancia real correspondiente:
+
+- Pila
+- Cola
+- ListaEnlazada
+- ArbolBinarioBusqueda
+- TablaHash
+
+Luego carga un ejemplo o el codigo personalizado recibido desde otra pagina.
+
+Ejecutar todo
+-------------
+
+ejecutar_todo() obtiene las lineas del editor y las prepara para ejecutarse
+una por una. Puede detener la ejecucion anterior y reiniciar los temporizadores.
+
+Pausar y continuar
+------------------
+
+alternar_pausa() cambia el estado de ejecucion temporal.
+Si esta pausado detiene el temporizador. Si continua, vuelve a iniciarlo.
+
+Siguiente paso
+--------------
+
+ejecutar_siguiente_paso() ejecuta una sola linea valida. Permite al usuario
+observar la estructura antes y despues de una operacion.
+
+_tick_ejecucion()
+-----------------
+
+Es el metodo que ejecuta una linea durante la animacion automatica. Procesa
+comentarios y lineas vacias, llama al interprete y actualiza:
+
+- La consola.
+- El visualizador.
+- Las estadisticas.
+- El temporizador.
+
+limpiar_editor_y_consola()
+--------------------------
+
+Vacila el codigo escrito y los mensajes mostrados.
+
+reiniciar_estructura()
+----------------------
+
+Crea otra vez una estructura vacia del tipo seleccionado.
+
+guardar_ejemplo_actual()
+------------------------
+
+Guarda el texto del editor en progreso.json mediante GestorProgreso.
+
+
+18. visualizador.py
+===================
+
+visualizador.py transforma el estado interno de las estructuras en dibujos
+de Qt.
+
+LienzoInteractivo
+-----------------
+
+Es una clase base basada en QGraphicsView.
+
+Funciones principales:
+
+- mousePressEvent(): permite arrastrar la escena.
+- wheelEvent(): permite acercar o alejar con la rueda.
+- establecer_zoom(): cambia la escala.
+- acercar() y alejar(): modifican el zoom manualmente.
+- ajustar_a_pantalla(): ajusta el contenido completo al lienzo.
+- centrar(): centra la vista.
+- centrar_en(): mueve suavemente la camara hacia una posicion.
+
+El zoom se limita a valores razonables para que el usuario no pierda el dibujo.
+
+VisualizadorArbolDecisiones
+---------------------------
+
+Muestra el arbol usado por el Adivinador.
+
+Los metodos principales calculan posiciones sin superponer nodos:
+
+- _calcular_anchos(): calcula el ancho necesario por subarbol.
+- _asignar_posiciones(): asigna coordenadas x e y a cada nodo.
+- _dibujar_aristas(): crea las conexiones si/no.
+- _dibujar_nodos(): dibuja nodos actuales, visitados y aprendidos.
+
+dibujar() reconstruye la escena segun el estado actual del motor.
+activar_seguimiento() permite mover automaticamente la camara al nodo actual.
+
+El usuario puede arrastrar o modificar el zoom manualmente. En ese momento
+el seguimiento automatico deja de interferir hasta que se vuelve a activar
+o se centra en el nodo actual.
+
+VisualizadorLaboratorio
+-----------------------
+
+Recibe el nombre de la estructura y la instancia real.
+
+segun la estructura seleccionada:
+
+- _dibujar_bst(): dibuja la raiz y las ramas izquierdas/derechas.
+- _dibujar_pila(): dibuja los nodos apilados verticalmente.
+- _dibujar_cola(): dibuja el frente, el final y los enlaces horizontales.
+- _dibujar_lista(): dibuja los nodos consecutivos y sus referencias siguiente.
+- _dibujar_hash(): dibuja las cubetas y las entradas encadenadas.
+
+El argumento resaltado contiene el paso generado por una operacion. Se usa
+para colorear o marcar el nodo relacionado con esa accion.
+
+_dibujar_flecha() crea las flechas que representan referencias entre objetos.
+
+No existe una estructura paralela de dibujo: el visualizador consulta la
+instancia real creada por PaginaLaboratorio.
+
+
+19. mascota.py
+==============
+
+mascota.py crea una mascota original para mostrar expresiones relacionadas
+con el estado de la aplicacion.
+
+El archivo puede generar diez recursos SVG:
+
+- saludo
+- pensando
+- pregunta
+- esperando
+- adivinando
+- celebrando
+- confundido
+- aprendiendo
+- error
+- despedida
+
+_svg_perrito(expresion)
+-----------------------
+
+Devuelve el contenido SVG correspondiente a una expresion. El SVG utiliza
+formas basicas como circulos, caminos, rectangulos y elipses.
+
+generar_recursos_mascota()
+--------------------------
+
+Crea o actualiza los archivos dentro de recursos/mascota/.
+
+WidgetMascota
+-------------
+
+Es un widget Qt que carga un SVG con QtSvgWidgets y permite cambiar la
+expresion mediante establecer_expresion().
+
+La mascota puede aparecer en la pagina de Inicio y en el Adivinador.
+
+
+20. estadisticas.py
+===================
+
+GestorProgreso administra datos/progreso.json.
+
+ESTADO_INICIAL
+--------------
+
+Define los valores predeterminados de:
+
+- Estadisticas.
+- Actividad reciente.
+- Configuracion.
+- Ejemplos guardados.
+
+cargar()
+--------
+
+Si el archivo no existe, crea el estado inicial.
+Si el archivo esta corrupto o tiene un formato incorrecto, usa tambien el
+estado inicial.
+
+Al cargar datos parciales, combina sus claves con los valores predeterminados.
+Esto evita que falte una configuracion aunque el JSON sea antiguo.
+
+guardar()
+---------
+
+Escribe datos/progreso.json en formato legible con identacion.
+
+registrar_actividad()
+---------------------
+
+Agrega una actividad al principio de una lista y conserva solo las entradas
+recientes.
+
+registrar_partida()
+-------------------
+
+Incrementa:
+
+- partidas_realizadas
+- partidas_acertadas o conceptos_ensenados
+- conceptos_descubiertos
+
+registrar_operacion_lab()
+-------------------------
+
+Incrementa operaciones ejecutadas y agrega la estructura utilizada si aun no
+habia sido explorada.
+
+obtener_resumen()
+-----------------
+
+Calcula las metricas derivadas que muestra la interfaz, incluyendo la tasa
+de acierto.
+
+obtener_intervalo_ms()
+----------------------
+
+Convierte una configuracion de velocidad en milisegundos:
+
+- Lenta: 900 ms.
+- Normal: 520 ms.
+- Rapida: 250 ms.
+
+guardar_ejemplo() y obtener_ejemplo_guardado()
+----------------------------------------------
+
+Permiten guardar y recuperar codigo personalizado para cada estructura.
+
+reiniciar_estadisticas()
+------------------------
+
+Pone las estadisticas en cero, pero conserva configuracion y ejemplos.
+
+
+21. datos/progreso.json
+=======================
+
+Este archivo contiene el estado persistente del usuario:
+
+- estadisticas
+- actividad_reciente
+- configuracion
+- ejemplos_guardados
+
+Cada operacion importante llama a guardar() para que los cambios no se pierdan
+al cerrar el programa.
+
+
+22. PRUEBAS AUTOMATICAS
+=======================
+
+El proyecto usa unittest de la biblioteca estandar de Python.
+
+pruebas/test_estructuras.py
+---------------------------
+
+Prueba las implementaciones fundamentales:
+
+- Insertar, buscar y eliminar en el BST.
+- Insertar y retirar en Pila.
+- Encolar y retirar en Cola.
+- Operaciones sobre ListaEnlazada.
+- Colisiones y eliminacion en TablaHash.
+
+pruebas/test_juego_interprete.py
+--------------------------------
+
+Prueba:
+
+- Recorrido del Adivinador.
+- Retroceso.
+- Aprendizaje.
+- Persistencia temporal.
+- Ejecucion valida del interprete.
+- Rechazo de instrucciones inseguras.
+
+pruebas/test_ui.py
+------------------
+
+Prueba la interfaz sin mostrar una ventana real. Usa el modo offscreen de Qt.
+Comprueba navegacion, resoluciones, visualizadores, seguimiento de nodos,
+Laboratorio y ejecucion basica.
+
+Para ejecutar todas las pruebas:
+
+  python -m unittest discover -s pruebas -v
+
+
+23. FLUJO COMPLETO DE UNA SESION
+================================
+
+Al iniciar la aplicacion:
+
+1. main.py crea QApplication.
+2. VentanaPrincipal crea ArbolDecisiones y GestorProgreso.
+3. ArbolDecisiones carga arbol_decisiones.json.
+4. GestorProgreso carga progreso.json.
+5. VentanaPrincipal crea las paginas y muestra Inicio.
+
+Al usar el Adivinador:
+
+1. Se crea MotorAdivinador con el arbol cargado.
+2. El motor inicia en la raiz.
+3. La interfaz muestra preguntas y registra respuestas.
+4. Cada respuesta avanza por si o no y se guarda en la Pila.
+5. El visualizador dibuja el nodo actual y las ramas recorridas.
+6. Si el usuario ensena un concepto, el arbol se modifica y se guarda.
+7. Las partidas se registran en progreso.json.
+
+Al usar el Laboratorio:
+
+1. El usuario selecciona una estructura.
+2. PaginaLaboratorio crea una instancia real vacia.
+3. El usuario escribe instrucciones.
+4. InterpreteSeguro valida cada linea.
+5. El metodo real de la estructura modifica su estado.
+6. La operacion devuelve mensajes y pasos.
+7. El visualizador lee el estado real y dibuja la estructura.
+8. GestorProgreso registra la operacion.
+
+
+24. COMPLEJIDAD DE LAS OPERACIONES PRINCIPALES
+==============================================
+
+Pila:
+- push, pop y peek: O(1).
+
+Cola:
+- enqueue, dequeue y peek: O(1).
+
+Lista Enlazada:
+- insertar_inicio: O(1).
+- insertar_final, insertar_en, buscar y eliminar: O(n).
+
+Arbol Binario de Busqueda:
+- insertar, buscar y eliminar: O(h).
+- O(log n) si esta balanceado.
+- O(n) en el peor caso si se forma una cadena.
+
+Recorridos del BST:
+- inorden, preorden, postorden y por niveles: O(n).
+
+Tabla Hash:
+- insertar, buscar y eliminar: O(1) en promedio.
+- O(n) en el peor caso si todos los elementos producen colisiones.
+
+
+25. DEPENDENCIAS
+================
+
+requirements.txt contiene:
+
+- PySide6 >= 6.7.0
+- Pillow >= 10.0.0
+
+PySide6 proporciona los widgets, ventanas, escenas graficas y temporizadores.
+Pillow aparece como dependencia del entorno, aunque la funcionalidad principal
+de la mascota utiliza SVG mediante QtSvgWidgets.
+
+
+26. EJECUCION Y VERIFICACION
+============================
+
+Instalar dependencias:
+
+  pip install -r requirements.txt
+
+Iniciar la aplicacion:
+
+  python main.py
+
+Ejecutar todas las pruebas:
+
+  python -m unittest discover -s pruebas -v
+
+Al modificar el codigo conviene ejecutar primero las pruebas relacionadas y
+despues toda la bateria. Por ejemplo, si se cambia Pila se deben revisar
+test_estructuras.py y el funcionamiento visual del Laboratorio.
+
+
+27. EJEMPLOS DE INSTRUCCIONES DEL LABORATORIO
+=============================================
+
+Arbol Binario de Busqueda:
+
+  arbol.insertar(15)
+  arbol.insertar(8)
+  arbol.buscar(8)
+  arbol.eliminar(15)
+  arbol.inorden()
+  arbol.preorden()
+  arbol.postorden()
+  arbol.por_niveles()
+
+Pila:
+
+  pila.push(10)
+  pila.push(20)
+  pila.peek()
+  pila.pop()
+  pila.mostrar()
+
+Cola:
+
+  cola.enqueue(10)
+  cola.enqueue(20)
+  cola.peek()
+  cola.dequeue()
+  cola.mostrar()
+
+Lista Enlazada:
+
+  lista.insertar_inicio(10)
+  lista.insertar_final(20)
+  lista.insertar_en(1, 15)
+  lista.buscar(20)
+  lista.eliminar(15)
+  lista.recorrer()
+
+Tabla Hash:
+
+  tabla.insertar("nombre", "Ana")
+  tabla.buscar("nombre")
+  tabla.eliminar("nombre")
+  tabla.mostrar()
+
+
+28. RESUMEN FINAL
+=================
+
+ADICODI esta organizado en modulos con responsabilidades separadas:
+
+- main.py inicia el programa.
+- interfaz.py presenta las paginas.
+- juego.py controla el Adivinador.
+- arbol_decisiones.py administra el aprendizaje y los datos del juego.
+- los modulos de estructuras contienen los algoritmos reales.
+- interprete.py valida codigo escrito por el usuario.
+- laboratorio.py coordina ejecucion, consola y editor.
+- visualizador.py representa visualmente el estado real.
+- mascota.py crea la imagen animada de la mascota.
+- estadisticas.py guarda el progreso.
+- los archivos JSON permiten persistir informacion.
+
+Esta separacion permite cambiar la interfaz, agregar una nueva estructura,
+guardar mas datos o modificar un algoritmo sin mezclar todas las partes en
+un solo archivo.
