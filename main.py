@@ -1,5 +1,5 @@
 """
-Punto de entrada principal de la aplicación de escritorio DECODI.
+Punto de entrada principal de la aplicación de escritorio DECODI.python main.py 
 """
 
 import os
